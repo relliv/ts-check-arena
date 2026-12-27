@@ -63,7 +63,7 @@ pnpm arena run --target <path> \
 
 ## Corpus and CI
 
-[corpus.json](corpus.json) pins public projects to a commit. **vite** is the default: a popular tooling monorepo checked as 11 configs, small enough for every CI runner. type-fest adds pure type-level work. `pnpm arena corpus setup` clones them into your cache folder, outside this repository, and `pnpm arena run --corpus type-fest` benchmarks one.
+[corpus.json](corpus.json) pins public projects to a commit. **vite** is the default: a popular tooling monorepo checked as 11 configs, small enough for every CI runner. type-fest adds pure type-level work. vscode, sentry, playwright, typeorm, excalidraw, trpc and t3code are the projects [pingdotgg/ts-rust](https://github.com/pingdotgg/ts-rust#benchmark-real-world-apps) benchmarks, at the same commits, so results can be held against published ones. `pnpm arena corpus setup` clones them into your cache folder, outside this repository, and `pnpm arena run --corpus type-fest` benchmarks one.
 
 | Workflow | When | What |
 |---|---|---|

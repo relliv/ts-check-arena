@@ -66,6 +66,226 @@
       ],
       "source": "package.json typecheck: tsc -p scripts, then every workspace typecheck script (playground, create-vite, plugin-legacy, vite)",
       "installNote": "Vite's CI builds before it typechecks: several configs import vite and vite/module-runner through the built dist types."
+    },
+    {
+      "name": "vscode",
+      "description": "A very large single program: the VS Code editor sources",
+      "repo": "https://github.com/microsoft/vscode",
+      "sha": "3f07e1aba32acacb8b08ae91bfdc954b580ad1fd",
+      "install": [
+        {
+          "run": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ]
+        },
+        {
+          "run": [
+            "npm",
+            "pack",
+            "electron@43.7.7",
+            "--silent"
+          ]
+        },
+        {
+          "run": [
+            "mkdir",
+            "-p",
+            "node_modules/electron"
+          ]
+        },
+        {
+          "run": [
+            "tar",
+            "-xzf",
+            "electron-43.7.7.tgz",
+            "--strip-components=1",
+            "-C",
+            "node_modules/electron"
+          ]
+        }
+      ],
+      "configs": [
+        "src/tsconfig.json"
+      ],
+      "source": "The commit and config pingdotgg/ts-rust benchmarks (scripts/bench-apps)",
+      "installNote": "Install scripts are off, so the Electron types VS Code's postinstall adds are unpacked from the npm package."
+    },
+    {
+      "name": "sentry",
+      "description": "A very large React app: the Sentry frontend",
+      "repo": "https://github.com/getsentry/sentry",
+      "sha": "8294650589dbd26f230c73f4ab26b62a68aede8f",
+      "install": [
+        {
+          "run": [
+            "pnpm",
+            "install",
+            "--frozen-lockfile",
+            "--ignore-scripts"
+          ]
+        }
+      ],
+      "configs": [
+        "tsconfig.json"
+      ],
+      "source": "The commit and config pingdotgg/ts-rust benchmarks (scripts/bench-apps)"
+    },
+    {
+      "name": "playwright",
+      "description": "A mid-size monorepo checked as one program",
+      "repo": "https://github.com/microsoft/playwright",
+      "sha": "d469960fdfc461e2d5795a3fa48a58a52a91ecaf",
+      "install": [
+        {
+          "run": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ]
+        },
+        {
+          "run": [
+            "node",
+            "utils/generate_injected.js"
+          ]
+        }
+      ],
+      "configs": [
+        "tsconfig.json"
+      ],
+      "source": "The commit and config pingdotgg/ts-rust benchmarks (scripts/bench-apps)",
+      "installNote": "The build generates sources the checked files import."
+    },
+    {
+      "name": "typeorm",
+      "description": "A decorator-heavy ORM, with its tests",
+      "repo": "https://github.com/typeorm/typeorm",
+      "sha": "c64a1f052fc39f6688b6b73b83d065d7147ba8bb",
+      "install": [
+        {
+          "run": [
+            "pnpm",
+            "install",
+            "--frozen-lockfile",
+            "--ignore-scripts",
+            "--pm-on-fail=ignore"
+          ]
+        },
+        {
+          "copy": [
+            "{fixtures}/typeorm/tsconfig.arena.json",
+            "packages/typeorm/tsconfig.arena.json"
+          ]
+        }
+      ],
+      "configs": [
+        "packages/typeorm/tsconfig.arena.json"
+      ],
+      "source": "The commit and config pingdotgg/ts-rust benchmarks (scripts/bench-apps)",
+      "installNote": "The config extends the project's own with nodenext resolution: TypeScript 7 removed node10, and the package is CommonJS."
+    },
+    {
+      "name": "excalidraw",
+      "description": "A React drawing app",
+      "repo": "https://github.com/excalidraw/excalidraw",
+      "sha": "53973c3a423fbd75a4ce68107786b4fcb90e4968",
+      "install": [
+        {
+          "run": [
+            "npx",
+            "--yes",
+            "yarn@1.22.22",
+            "install",
+            "--frozen-lockfile",
+            "--ignore-scripts"
+          ]
+        }
+      ],
+      "configs": [
+        "tsconfig.json"
+      ],
+      "source": "The commit and config pingdotgg/ts-rust benchmarks (scripts/bench-apps)"
+    },
+    {
+      "name": "trpc",
+      "description": "A small, inference-heavy library: the tRPC server package",
+      "repo": "https://github.com/trpc/trpc",
+      "sha": "d756e591a5e37ef20b8d75ecd4d736c195497289",
+      "install": [
+        {
+          "run": [
+            "pnpm",
+            "install",
+            "--frozen-lockfile",
+            "--ignore-scripts"
+          ]
+        }
+      ],
+      "configs": [
+        "packages/server/tsconfig.json"
+      ],
+      "source": "The commit and config pingdotgg/ts-rust benchmarks (scripts/bench-apps)"
+    },
+    {
+      "name": "t3code",
+      "description": "An Effect-based app: the T3 Code server, web and mobile apps and two packages",
+      "repo": "https://github.com/pingdotgg/t3code",
+      "sha": "cd41c4ada0c70cc2eec95ecd7266f3dab010c58c",
+      "install": [
+        {
+          "run": [
+            "pnpm",
+            "install",
+            "--frozen-lockfile",
+            "--ignore-scripts"
+          ]
+        },
+        {
+          "copy": [
+            "{fixtures}/t3code/base.json",
+            "tsconfig.arena.base.json"
+          ]
+        },
+        {
+          "copy": [
+            "{fixtures}/t3code/server.json",
+            "apps/server/tsconfig.arena.json"
+          ]
+        },
+        {
+          "copy": [
+            "{fixtures}/t3code/web.json",
+            "apps/web/tsconfig.arena.json"
+          ]
+        },
+        {
+          "copy": [
+            "{fixtures}/t3code/client-runtime.json",
+            "packages/client-runtime/tsconfig.arena.json"
+          ]
+        },
+        {
+          "copy": [
+            "{fixtures}/t3code/shared.json",
+            "packages/shared/tsconfig.arena.json"
+          ]
+        }
+      ],
+      "configs": [
+        "apps/server/tsconfig.arena.json",
+        "apps/web/tsconfig.arena.json",
+        "apps/mobile/tsconfig.json",
+        "packages/client-runtime/tsconfig.arena.json",
+        "packages/shared/tsconfig.arena.json"
+      ],
+      "source": "The commit and config pingdotgg/ts-rust benchmarks (scripts/bench-apps)",
+      "installNote": "The fixture configs are the project's own without the Effect plugin, which tsc-rs would run and the other checkers ignore, and without composite."
     }
   ]
 }
