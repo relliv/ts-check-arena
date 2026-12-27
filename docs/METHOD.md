@@ -92,6 +92,7 @@ Some checkers document an opt-in mode that trades exact agreement with tsgo for 
 | Variant | Arguments | Versions | Why it exists |
 |---|---|---|---|
 | `tsrs@...+fast` | `--fast` | 0.20 and later | tsrs 0.20 switched to TypeScript's checker defaults: 4 checkers, tsgo's file assignment and checker history, and eager members. `--fast` turns the earlier tsrs optimizations back on; its notes say it can report different diagnostics or exit codes in known cases |
+| `tsc-rs@...+fast` | `--fast` | 0.9 and later | tsc-rs 0.9 checks with more threads that share one store of types. It is the default mode with 4 or fewer CPUs and in small projects; its README says it can report different diagnostics in rare programs |
 
 A variant goes through the same gate, diagnostics comparison and timing as any checker, so the diagnostics table shows whether the mode changes what is reported. `run.json` records each entry's variant, its arguments and its documented default thread count.
 

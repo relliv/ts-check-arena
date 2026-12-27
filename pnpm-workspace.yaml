@@ -9,6 +9,15 @@ packages:
 # minimumReleaseAgeExclude list here, for nightlies and deliberate early tests.
 minimumReleaseAge: 10080 # 7 days, in minutes
 minimumReleaseAgeExclude:
+  # Published 2026-12-25 from GitHub Actions with SLSA provenance; added two days
+  # later on request to benchmark it. Remove after 2027-01-01.
+  - tsc-rs@0.9.1
+  - '@tsc-rs/win32-x64@0.9.1'
+  - '@tsc-rs/win32-arm64@0.9.1'
+  - '@tsc-rs/linux-x64@0.9.1'
+  - '@tsc-rs/linux-arm64@0.9.1'
+  - '@tsc-rs/darwin-x64@0.9.1'
+  - '@tsc-rs/darwin-arm64@0.9.1'
   # Published 2026-10-28 from GitHub Actions with SLSA provenance; added the same
   # day on request to benchmark it. Remove after 2026-11-04.
   - tsrs@0.20.1-ts7.1.0-beta

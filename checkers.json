@@ -124,7 +124,14 @@
         "n": ["--checkers", "{n}"]
       },
       "defaultThreads": 4,
-      "source": "pingdotgg/ts-rust README: --checkers is Go's option, default 4"
+      "source": "pingdotgg/ts-rust README: --checkers is Go's option, default 4",
+      "variants": {
+        "fast": {
+          "args": ["--fast"],
+          "versions": ">=0.9",
+          "description": "Checks with more threads that share one store of types. Works as the default mode with 4 or fewer CPUs and in small projects. May report different diagnostics in rare cases."
+        }
+      }
     },
     {
       "name": "tsc-ts",
