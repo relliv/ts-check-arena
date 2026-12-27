@@ -7,7 +7,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Tool, compareVersions, parseTool, toolDir } from './checkers.ts';
+import { type Tool, compareVersions, inRange, parseTool, toolDir } from './checkers.ts';
 import { ROOT, TOOLS_DIR } from './paths.ts';
 
 /** Every tool with a folder under tools/, installed or not. */
@@ -56,6 +56,15 @@ export function addPnpmException(
   return true;
 }
 
+/**
+ * The checker's package and the platform packages holding its executables, at one
+ * version. Platform packages are published with the checker, so they are as young.
+ */
+export function releaseSpecs(tool: Tool): string[] {
+  const platforms = Object.values(tool.family.binary).filter(b => !b.versions || inRange(tool.version, b.versions));
+  return [...new Set([tool.family.package, ...platforms.map(b => b.package)])].map(name => `${name}@${tool.version}`);
+}
+
 export function pnpmInstall(args: string[] = []): void {
   const r = spawnSync('pnpm', ['install', ...args], { cwd: ROOT, stdio: 'inherit', shell: process.platform === 'win32' });
   if (r.status !== 0) throw new Error(`pnpm install failed (exit ${r.status})`);
@@ -70,7 +79,7 @@ export function addTools(
     mkdirSync(toolDir(tool), { recursive: true });
     writeFileSync(join(toolDir(tool), 'package.json'), toolManifest(tool));
     const spec = `${tool.family.package}@${tool.version}`;
-    if (options.allowYoung) addPnpmException('minimumReleaseAgeExclude', spec);
+    if (options.allowYoung) for (const s of releaseSpecs(tool)) addPnpmException('minimumReleaseAgeExclude', s.startsWith('@') ? `'${s}'` : s);
     if (options.allowTrustDowngrade) addPnpmException('trustPolicyExclude', spec);
   }
   const pruned = options.prune === false ? [] : pruneTools();

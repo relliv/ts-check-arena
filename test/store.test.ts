@@ -1,8 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { parseTool } from '../src/lib/checkers.ts';
-import { KEEP_VERSIONS, toPrune } from '../src/lib/store.ts';
+import { KEEP_VERSIONS, releaseSpecs, toPrune } from '../src/lib/store.ts';
 
 const ids = (list: { id: string }[]) => list.map(t => t.id);
+
+describe('releaseSpecs', () => {
+  it('names the platform packages too, which are as young as the checker', () => {
+    const specs = releaseSpecs(parseTool('tsc-rs@0.9.1'));
+    expect(specs[0]).toBe('tsc-rs@0.9.1');
+    expect(specs).toContain('@tsc-rs/darwin-arm64@0.9.1');
+    expect(specs).toHaveLength(7);
+  });
+
+  it('leaves out platforms the version does not publish', () => {
+    expect(releaseSpecs(parseTool('tsrs@0.18.0-ts7.1.0-dev.20260929'))).not.toContain('@tsrs/win32-x64@0.18.0-ts7.1.0-dev.20260929');
+  });
+});
 
 describe('toPrune', () => {
   it('keeps the newest versions of each family and names the rest, oldest first', () => {
