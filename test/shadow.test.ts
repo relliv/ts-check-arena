@@ -33,6 +33,14 @@ describe('shadowOverrides', () => {
     expect((overrides['paths'] as Record<string, string[]>)['@x/*']![0]).toBe(join(dir, 'src/*'));
   });
 
+  it('turns incremental checks off, so no timed round reuses a .tsbuildinfo', () => {
+    const base = { module: 'esnext', moduleResolution: 'bundler' };
+    const config = project({ compilerOptions: { ...base, composite: true }, include: ['src'] });
+    expect(shadowOverrides(config, dir)).toEqual({ incremental: false, composite: false });
+    writeFileSync(config, JSON.stringify({ compilerOptions: { ...base, incremental: true, tsBuildInfoFile: 'x.tsbuildinfo' }, include: ['src'] }));
+    expect(shadowOverrides(config, dir)).toEqual({ incremental: false, composite: false, tsBuildInfoFile: null });
+  });
+
   it('throws when TypeScript 6 itself rejects the config', () => {
     const config = project({ extends: './missing.json', include: ['src'] });
     expect(() => shadowOverrides(config, dir)).toThrow();

@@ -49,6 +49,14 @@ export function shadowOverrides(config: string, root: string): Record<string, un
     if (module === undefined || !MODULES_BUNDLER_ACCEPTS.has(module)) overrides['module'] = 'esnext';
   }
 
+  // Even with --noEmit an incremental config writes a .tsbuildinfo, and the next check
+  // reuses it: every timed round after the first would measure a warm check.
+  if (options.incremental || options.composite || options.tsBuildInfoFile !== undefined) {
+    overrides['incremental'] = false;
+    overrides['composite'] = false;
+    if (options.tsBuildInfoFile !== undefined) overrides['tsBuildInfoFile'] = null;
+  }
+
   // TypeScript 7 resolves a `types` entry only inside `typeRoots` once they are set,
   // with no node_modules fallback. With `types` explicit, adding the node_modules
   // folders as roots includes nothing extra; the `*` wildcard would turn every

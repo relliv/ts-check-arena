@@ -30,6 +30,8 @@ export interface Family {
   package: string;
   versions: string;
   runtime?: 'node';
+  /** Node flags placed before the script, for a checker run with node. */
+  runtimeArgs?: string[];
   binary: Record<string, BinarySpec>;
   /** A plain string always applies; {args, versions} only within that range. */
   args: (string | { args: string[]; versions: string })[];
@@ -240,7 +242,7 @@ export function command(
   const threads = threadArgs(tool, options.threads ?? 'default');
   if (threads === null) return null;
   return [
-    ...(tool.family.runtime === 'node' ? [process.execPath, bin] : [bin]),
+    ...(tool.family.runtime === 'node' ? [process.execPath, ...(tool.family.runtimeArgs ?? []), bin] : [bin]),
     ...familyArgs(tool),
     ...(tool.variant ? tool.family.variants![tool.variant]!.args : []),
     ...tool.family.project.map(a => a.replaceAll('{config}', config)),

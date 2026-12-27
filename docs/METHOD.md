@@ -66,7 +66,7 @@ Peak memory is comparable between checkers on one machine, not exactly between o
 
 ## Baseline
 
-tsc, TypeScript 6, is the arena's fixed baseline: one version that never changes, several times slower than every native checker. It is timed in one round, without a warm-up of its own, and its report row says so instead of showing a range. The other checkers' warm-up round has already read the project's files into the system's cache, and tsc carries nothing from one process to the next, so its warm-up would not change what it measures.
+tsc, TypeScript 6, is the arena's fixed baseline: one version that never changes, several times slower than every native checker. It is timed in one round, without a warm-up of its own, and its report row says so instead of showing a range. The other checkers' warm-up round has already read the project's files into the system's cache, and tsc carries nothing from one process to the next, so its warm-up would not change what it measures. It runs with a 16 GiB heap limit, since Node's default ends in an out-of-memory crash on large projects.
 
 One round is enough for what the baseline is for: placing the other checkers, not being compared closely. tsc runs at 0.2 to 0.3× the reference on every runner; a single sample on the noisiest CI runner moves that by a few tenths at most, and it stays last. It still goes through the gate and the diagnostics comparison like any checker, and the reference can never be a baseline. Without this, tsc took about a third of every run's timing.
 
@@ -104,6 +104,7 @@ TypeScript 7 removed options many projects still set. A project using them is no
 | `baseUrl` | unset; `paths` targets made absolute, since TypeScript 7 accepts only relative or absolute targets without it |
 | `moduleResolution` `node`, `node10`, `classic` | `bundler`, with `module` `esnext` where bundler does not accept the module setting |
 | `esModuleInterop: false`, `allowSyntheticDefaultImports: false` | unset |
+| `incremental`, `composite`, `tsBuildInfoFile` (accepted, but overridden) | off: even with `--noEmit` they write a `.tsbuildinfo` the next round would reuse |
 | explicit `types` under inherited `typeRoots` | the `node_modules` folders from the config up to the target added as roots, since TypeScript 7 resolves `types` only inside `typeRoots`; not done for the `*` wildcard |
 
 Shadows are written inside the target, in `.ts-check-arena/`, which ignores itself through its own `.gitignore` and is removed after the run. They cannot live elsewhere: TypeScript resolves `types` entries from the config's directory upward, so from a folder outside the project no `node_modules` would be in reach. Each run records the overrides of every shadowed config in `run.json`, and the report says how many configs were shadowed.
