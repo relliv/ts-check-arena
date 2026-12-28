@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { defineConfig, type Plugin } from 'vite';
 import { platformBadges } from './src/lib/badges.ts';
 import type { RunSummary } from './src/lib/report.ts';
+import { openedRun } from './src/lib/view.ts';
 
 // The site reads results/*/summary.json at build time, plus the runs CI committed
 // to the data branch, read from git so `pnpm dev` shows them without a checkout.
@@ -22,13 +23,17 @@ export default defineConfig({
 
 const DATA_REF = 'refs/remotes/origin/data';
 
-/** `virtual:arena-data`: every summary.json on the data branch, as a JSON array. */
+/** `virtual:arena-data`: every summary.json on the data branch, plus the run `arena run --open` shows, as a JSON array. */
 function dataBranch(): Plugin {
   const id = 'virtual:arena-data';
+  let command: 'serve' | 'build' = 'build';
   return {
     name: 'arena-data-branch',
+    configResolved: config => {
+      command = config.command;
+    },
     resolveId: source => (source === id ? `\0${id}` : null),
-    load: source => (source === `\0${id}` ? `export default ${JSON.stringify(dataBranchRuns())};` : null),
+    load: source => (source === `\0${id}` ? `export default ${JSON.stringify([...dataBranchRuns(), ...openedRun(command)])};` : null),
   };
 }
 

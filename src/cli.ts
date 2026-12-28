@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // pnpm arena <command>. Run `pnpm arena help` for the list.
-import { cpSync, existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -12,6 +12,7 @@ import { run } from './lib/run.ts';
 import { scrubber } from './lib/scrub.ts';
 import { KEEP_VERSIONS, addTools, listTools, pnpmInstall, pruneTools, removeTools } from './lib/store.ts';
 import { type Discovery, readConfigList } from './lib/targets.ts';
+import { viewRun } from './lib/view.ts';
 import { newVersions } from './lib/watch.ts';
 
 const HELP = `ts-check-arena: TypeScript type checkers, side by side, across versions.
@@ -39,6 +40,8 @@ const HELP = `ts-check-arena: TypeScript type checkers, side by side, across ver
       --label <name>       how the target is named in results (default: its folder name)
       --smoke              one round, written to results/.smoke/
       --no-save            keep nothing: print the report, then delete every record
+      --open               show the run in the site when it is done, until Ctrl+C;
+                           with --no-save the records are deleted then
       --allow-battery      run on battery power
   pnpm arena run --corpus <name> [options]  benchmark a pinned public project
 
@@ -151,9 +154,11 @@ async function main(): Promise<void> {
           label: { type: 'string' },
           smoke: { type: 'boolean' },
           'no-save': { type: 'boolean' },
+          open: { type: 'boolean' },
           'allow-battery': { type: 'boolean' },
         },
       });
+      if (values.open && process.env['CI']) fail('run: --open waits for Ctrl+C, so it does not work in CI');
       let target: string;
       let configs = values.configs?.split(',').filter(Boolean) ?? [];
       let label = values.label;
@@ -175,7 +180,7 @@ async function main(): Promise<void> {
       const reference = values.reference ?? newestTsgo();
       if (!reference) fail('no reference: install a tsgo version (pnpm arena tool add tsgo@7.0.2) or pass --reference');
       checkers.forEach(parseTool);
-      await run({
+      const dir = await run({
         target,
         label,
         corpus: Boolean(values.corpus),
@@ -188,9 +193,20 @@ async function main(): Promise<void> {
         shadow: values.shadow === 'never' ? 'never' : 'auto',
         smoke: values.smoke,
         save: !values['no-save'],
+        keepTemporary: values.open,
         allowBattery: values['allow-battery'],
       });
       if (!values['no-save']) writeIndex();
+      if (values.open && dir) {
+        // On exit, not after the server: every way of stopping it ends there.
+        if (values['no-save']) {
+          process.on('exit', () => {
+            rmSync(dirname(dir), { recursive: true, force: true });
+            console.log('not saved (--no-save): the records were deleted with their temporary folder');
+          });
+        }
+        await viewRun(dir);
+      }
       return;
     }
 

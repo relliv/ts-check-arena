@@ -34,6 +34,8 @@ export interface RunOptions {
    * and deletes the folder, so a private project leaves no record in results/.
    */
   save?: boolean;
+  /** With save false: return the temporary folder instead of deleting it. The caller deletes its parent. */
+  keepTemporary?: boolean;
   log?: (line: string) => void;
 }
 
@@ -170,6 +172,7 @@ export async function run(options: RunOptions): Promise<string | null> {
   const conditionWarnings = [...warnings(), ...above.map(d => `node_modules above the target in ${d}`)];
   const release = holdAwake();
   const shadows = new ShadowStore(options.target);
+  let deleteRecords = !save;
 
   try {
     // Configs, and the shadow each needs.
@@ -306,6 +309,10 @@ export async function run(options: RunOptions): Promise<string | null> {
     if (!save) {
       log('');
       log(readFileSync(join(dir, 'report.md'), 'utf8'));
+      if (options.keepTemporary) {
+        deleteRecords = false;
+        return dir;
+      }
       log('not saved (--no-save): the records above were deleted with their temporary folder');
       return null;
     }
@@ -313,7 +320,7 @@ export async function run(options: RunOptions): Promise<string | null> {
     return dir;
   } finally {
     shadows.cleanup();
-    if (!save) rmSync(dirname(dir), { recursive: true, force: true });
+    if (deleteRecords) rmSync(dirname(dir), { recursive: true, force: true });
     release();
   }
 }
