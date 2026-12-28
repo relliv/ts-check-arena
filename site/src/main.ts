@@ -814,18 +814,17 @@ function render(): void {
       <div class="chart" id="chart-bars" style="height:${Math.max(240, checkers.length * (isNarrow() ? 30 : 40) + 48)}px"></div>
     </section>
 
-    <div class="grid-2">
-      <section class="card">
-        <h2>Speed and memory</h2><p class="hint">Down and to the left is better.</p>
-        <div class="chart fill" id="chart-scatter"></div>
-      </section>
-      <section class="card">
-        <h2>Numbers</h2><p class="hint">Median of ${run.rounds} rounds after one warm-up, against ${esc(short(run.reference))}. Hover a wall time for its range.</p>
-        ${numbersTable(run, checkers)}
-        ${run.unavailable.length ? `<p class="hint">No build for ${esc(run.machine.platform)}: ${esc(run.unavailable.map(short).join(', '))}.</p>` : ''}
-        ${run.untimed.length ? `<p class="hint">Not timed, failed on a config: ${esc(run.untimed.map(short).join(', '))}.</p>` : ''}
-      </section>
-    </div>
+    <section class="card">
+      <h2>Speed and memory</h2><p class="hint">Down and to the left is better.</p>
+      <div class="chart" id="chart-scatter" style="height:${isNarrow() ? 360 : 460}px"></div>
+    </section>
+
+    <section class="card">
+      <h2>Numbers</h2><p class="hint">Median of ${run.rounds} rounds after one warm-up, against ${esc(short(run.reference))}. Hover a wall time for its range.</p>
+      ${numbersTable(run, checkers)}
+      ${run.unavailable.length ? `<p class="hint">No build for ${esc(run.machine.platform)}: ${esc(run.unavailable.map(short).join(', '))}.</p>` : ''}
+      ${run.untimed.length ? `<p class="hint">Not timed, failed on a config: ${esc(run.untimed.map(short).join(', '))}.</p>` : ''}
+    </section>
 
     <section class="card">
       <h2>Across versions</h2>

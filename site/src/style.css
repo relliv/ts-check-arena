@@ -711,26 +711,8 @@ code {
   }
 }
 
-.grid-2 {
-  @apply grid gap-6 lg:grid-cols-2;
-
-  /* min-w-0 lets a wide table's .table-scroll scroll instead of stretching the grid column. */
-  .card {
-    @apply mb-0 flex min-w-0 flex-col;
-  }
-
-  & + .card {
-    @apply mt-6;
-  }
-}
-
 .chart {
   @apply w-full;
-
-  /* Grows to the card's height, which a taller neighbor in .grid-2 sets; never below 360px. */
-  &.fill {
-    @apply min-h-90 flex-1;
-  }
 }
 
 .legend {
