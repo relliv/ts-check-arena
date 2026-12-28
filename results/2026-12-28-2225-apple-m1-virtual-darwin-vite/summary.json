@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "id": "2026-12-28-2225-apple-m1-virtual-darwin-vite",
+  "label": "vite",
+  "date": "2026-12-28T22:25:16.501Z",
+  "source": {
+    "kind": "ci",
+    "runner": "macos-15",
+    "image": "macos15 20261215.0602.1",
+    "runUrl": "https://github.com/relliv/ts-check-arena/actions/runs/52376683841",
+    "commit": "6927ca0bcb1e9a8b2ded0d669871113a3ba68129"
+  },
+  "machine": {
+    "platform": "darwin-arm64",
+    "cpu": "Apple M1 (Virtual)",
+    "cores": 3,
+    "memoryGiB": 7,
+    "os": "macOS 15.8.3 (24H241)",
+    "node": "v26.15.1"
+  },
+  "reference": "tsgo@7.1.2",
+  "rounds": 5,
+  "configs": {
+    "checked": 11,
+    "rejected": 0,
+    "shadowed": 0
+  },
+  "settings": [
+    {
+      "threads": "default",
+      "checkers": [
+        {
+          "id": "tsc-rs@0.9.1",
+          "family": "tsc-rs",
+          "version": "0.9.1",
+          "runs": 5,
+          "median": 1.7733021669999998,
+          "min": 1.594497416,
+          "max": 2.7846436249999997,
+          "cpu": 3.0500000000000003,
+          "rssMiB": 170.078125,
+          "speedup": 4.26546086773039
+        },
+        {
+          "id": "tsc-rs@0.9.1+fast",
+          "family": "tsc-rs",
+          "version": "0.9.1",
+          "runs": 5,
+          "median": 1.9706364570000001,
+          "min": 1.608654168,
+          "max": 2.3251477499999997,
+          "cpu": 3.46,
+          "rssMiB": 170.15625,
+          "speedup": 3.838328968862672
+        },
+        {
+          "id": "bun@1.5.0",
+          "family": "bun",
+          "version": "1.5.0",
+          "runs": 5,
+          "median": 2.286134917,
+          "min": 2.1677345,
+          "max": 2.882261252,
+          "cpu": 4.750000000000001,
+          "rssMiB": 185.359375,
+          "speedup": 3.3086196898325926
+        },
+        {
+          "id": "tsrs@7.1.0+fast",
+          "family": "tsrs",
+          "version": "7.1.0",
+          "runs": 5,
+          "median": 2.746486167,
+          "min": 2.3625017919999998,
+          "max": 4.052317542,
+          "cpu": 4.64,
+          "rssMiB": 258.53125,
+          "speedup": 2.7540466399880468
+        },
+        {
+          "id": "tsrs@7.1.0",
+          "family": "tsrs",
+          "version": "7.1.0",
+          "runs": 5,
+          "median": 2.985576748,
+          "min": 2.7550482479999996,
+          "max": 4.454234377000001,
+          "cpu": 4.37,
+          "rssMiB": 260.15625,
+          "speedup": 2.533497423928892
+        },
+        {
+          "id": "tsrs@0.18.0-ts7.1.0-dev.20260929",
+          "family": "tsrs",
+          "version": "0.18.0-ts7.1.0-dev.20260929",
+          "runs": 5,
+          "median": 3.0561075850000003,
+          "min": 2.6718658320000004,
+          "max": 4.610553833,
+          "cpu": 4.970000000000001,
+          "rssMiB": 315.34375,
+          "speedup": 2.4750277238685623
+        },
+        {
+          "id": "tsrs@0.20.1-ts7.1.0-beta+fast",
+          "family": "tsrs",
+          "version": "0.20.1-ts7.1.0-beta",
+          "runs": 5,
+          "median": 3.1778106659999996,
+          "min": 2.89291579,
+          "max": 4.5661855430000005,
+          "cpu": 5.14,
+          "rssMiB": 293.75,
+          "speedup": 2.3802396665503545
+        },
+        {
+          "id": "tsrs@0.20.1-ts7.1.0-beta",
+          "family": "tsrs",
+          "version": "0.20.1-ts7.1.0-beta",
+          "runs": 5,
+          "median": 3.377191462,
+          "min": 3.180382708,
+          "max": 8.207596709999999,
+          "cpu": 5.11,
+          "rssMiB": 308.796875,
+          "speedup": 2.2397163693883577
+        },
+        {
+          "id": "bun@1.4.3",
+          "family": "bun",
+          "version": "1.4.3",
+          "runs": 5,
+          "median": 4.357502542,
+          "min": 3.6660034570000004,
+          "max": 5.6994451239999995,
+          "cpu": 7.62,
+          "rssMiB": 258.34375,
+          "speedup": 1.735845458974376
+        },
+        {
+          "id": "tsc-rs@0.7.0",
+          "family": "tsc-rs",
+          "version": "0.7.0",
+          "runs": 5,
+          "median": 5.2064315400000005,
+          "min": 4.407897542000001,
+          "max": 6.597688543,
+          "cpu": 7.960000000000001,
+          "rssMiB": 603.359375,
+          "speedup": 1.4528090769825044
+        },
+        {
+          "id": "tsc-rs@0.8.0",
+          "family": "tsc-rs",
+          "version": "0.8.0",
+          "runs": 5,
+          "median": 5.691255834000001,
+          "min": 4.428937833,
+          "max": 8.458994081999998,
+          "cpu": 8.74,
+          "rssMiB": 603.578125,
+          "speedup": 1.3290477920202382
+        },
+        {
+          "id": "tsgo@7.1.2",
+          "family": "tsgo",
+          "version": "7.1.2",
+          "runs": 5,
+          "median": 7.563950999999999,
+          "min": 6.954009749000001,
+          "max": 10.122821125,
+          "cpu": 14.12,
+          "rssMiB": 528.625,
+          "speedup": 1
+        },
+        {
+          "id": "tsc-ts@0.1.5",
+          "family": "tsc-ts",
+          "version": "0.1.5",
+          "runs": 5,
+          "median": 7.860203582,
+          "min": 6.026502875,
+          "max": 16.012866916,
+          "cpu": 12.55,
+          "rssMiB": 511.546875,
+          "speedup": 0.9623098080209496
+        },
+        {
+          "id": "tsc-ts@0.2.0",
+          "family": "tsc-ts",
+          "version": "0.2.0",
+          "runs": 5,
+          "median": 9.502696083,
+          "min": 7.337871042,
+          "max": 14.169882501,
+          "cpu": 12.85,
+          "rssMiB": 543.578125,
+          "speedup": 0.7959794708716035
+        },
+        {
+          "id": "tsc-ts@0.0.5",
+          "family": "tsc-ts",
+          "version": "0.0.5",
+          "runs": 5,
+          "median": 9.597894666,
+          "min": 7.576357998,
+          "max": 12.180343624999999,
+          "cpu": 15.430000000000001,
+          "rssMiB": 698.59375,
+          "speedup": 0.7880843938405439
+        },
+        {
+          "id": "tsgo@7.1.0-beta",
+          "family": "tsgo",
+          "version": "7.1.0-beta",
+          "runs": 5,
+          "median": 10.341975166000001,
+          "min": 9.954595583,
+          "max": 16.284548709,
+          "cpu": 18.57,
+          "rssMiB": 695.40625,
+          "speedup": 0.731383597290684
+        },
+        {
+          "id": "tsgo@7.0.2",
+          "family": "tsgo",
+          "version": "7.0.2",
+          "runs": 5,
+          "median": 18.173959669,
+          "min": 14.847676001,
+          "max": 24.444356959,
+          "cpu": 30.150000000000002,
+          "rssMiB": 950.203125,
+          "speedup": 0.4161971930036861
+        },
+        {
+          "id": "tsc@6.0.3",
+          "family": "tsc",
+          "version": "6.0.3",
+          "runs": 1,
+          "median": 54.865284542000005,
+          "min": 54.865284542000005,
+          "max": 54.865284542000005,
+          "cpu": 86.85,
+          "rssMiB": 965.5,
+          "speedup": 0.1378640621868954
+        }
+      ]
+    }
+  ],
+  "parity": [
+    {
+      "id": "tsgo@7.1.2",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "bun@1.4.3",
+      "identical": 0,
+      "sameNormalized": 11,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "bun@1.5.0",
+      "identical": 0,
+      "sameNormalized": 11,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsc@6.0.3",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsc-rs@0.7.0",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsc-rs@0.8.0",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsc-rs@0.9.1",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsc-rs@0.9.1+fast",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsc-ts@0.0.5",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsc-ts@0.1.5",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsc-ts@0.2.0",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsgo@7.0.2",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsgo@7.1.0-beta",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsrs@0.18.0-ts7.1.0-dev.20260929",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsrs@0.20.1-ts7.1.0-beta",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsrs@0.20.1-ts7.1.0-beta+fast",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsrs@7.1.0",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    {
+      "id": "tsrs@7.1.0+fast",
+      "identical": 11,
+      "sameNormalized": 0,
+      "differs": 0,
+      "failed": 0,
+      "extra": 0,
+      "missing": 0
+    }
+  ],
+  "unavailable": [],
+  "untimed": [],
+  "project": {
+    "repo": "https://github.com/vitejs/vite",
+    "commit": "cce559ab158cc6b177d0911a0bea73436b48faff",
+    "description": "Frontend tooling monorepo: the dev server, build pipeline and module runner, checked as several configs"
+  }
+}

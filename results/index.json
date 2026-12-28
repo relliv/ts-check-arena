@@ -1,5 +1,6 @@
 {
   "runs": [
+    "2026-12-28-2225-apple-m1-virtual-darwin-vite",
     "2026-12-28-2016-cobalt-100-win32-vite",
     "2026-12-28-2015-intel-r-xeon-r-6973p-c-win32-vite",
     "2026-12-28-2014-intel-r-xeon-r-platinum-8573c-linux-vite",
