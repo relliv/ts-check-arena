@@ -31,7 +31,7 @@ export function familyColor(family: string): string {
 
 export function ink() {
   return isDark()
-    ? { primary: '#f1f5f9', secondary: '#cbd5e1', muted: '#8794ab', axis: '#24314f', grid: '#152036', surface: '#0c1220' }
+    ? { primary: '#f1f5f9', secondary: '#cbd5e1', muted: '#949494', axis: '#3a3a3a', grid: '#1e1e1e', surface: '#0d0d0d' }
     : { primary: '#0f172a', secondary: '#475569', muted: '#8492a6', axis: '#d5dce7', grid: '#e9eef5', surface: '#ffffff' };
 }
 

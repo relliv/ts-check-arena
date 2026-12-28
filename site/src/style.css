@@ -9,16 +9,16 @@
   --color-accent: #2a78d6;
   --color-canvas: #f3f6fb;
 
-  /* Dark mode surfaces, from the page up to raised controls, all on a blue-gray base. */
-  --color-night: #05080f;
-  --color-night-panel: #0c1220;
-  --color-night-field: #0f1729;
-  --color-night-raised: #16213a;
-  --color-night-edge: #1a2540;
-  --color-night-line: #24314f;
+  /* Dark mode surfaces, from the page up to raised controls, all neutral gray. */
+  --color-night: #000000;
+  --color-night-panel: #0d0d0d;
+  --color-night-field: #141414;
+  --color-night-raised: #1f1f1f;
+  --color-night-edge: #242424;
+  --color-night-line: #3a3a3a;
   /* Day headings in the run list: a step above night-raised, the row hover. */
-  --color-night-head: #22304f;
-  --color-night-head-line: #34466f;
+  --color-night-head: #303030;
+  --color-night-head-line: #4a4a4a;
 }
 
 /* Native controls, scrollbars included, follow the page's light or dark mode. */
@@ -74,10 +74,10 @@ code {
 /* The Libs dialog: a centered panel on wide screens, a full-screen sheet on phones. */
 .libs {
   /* The border lives here, outside the scrolling body, so the sticky header cannot paint over its top edge. */
-  @apply m-auto h-dvh max-h-dvh w-full max-w-full overflow-hidden bg-transparent p-0 text-slate-900 outline-none sm:h-auto sm:max-h-[min(88dvh,56rem)] sm:max-w-4xl sm:rounded-lg sm:border sm:border-slate-300 sm:shadow-2xl dark:text-slate-100 sm:dark:border-slate-700/55;
+  @apply m-auto h-dvh max-h-dvh w-full max-w-full overflow-hidden bg-transparent p-0 text-slate-900 outline-none sm:h-auto sm:max-h-[min(88dvh,56rem)] sm:max-w-4xl sm:rounded-lg sm:border sm:border-slate-300 sm:shadow-2xl dark:text-slate-100 sm:dark:border-neutral-700/55;
 
   &::backdrop {
-    @apply bg-slate-950/60 backdrop-blur-sm;
+    @apply bg-slate-950/60 backdrop-blur-sm dark:bg-black/60;
   }
 
   &[open] {
@@ -237,7 +237,7 @@ code {
   }
 
   .trigger {
-    @apply flex w-full items-center gap-3 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left shadow-xs transition-colors hover:border-slate-400 dark:border-night-line dark:bg-night-field dark:hover:border-slate-500;
+    @apply flex w-full items-center gap-3 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left shadow-xs transition-colors hover:border-slate-400 dark:border-night-line dark:bg-night-field dark:hover:border-neutral-500;
 
     &[aria-expanded='true'] {
       @apply border-accent ring-2 ring-accent/20;
@@ -307,7 +307,7 @@ code {
   }
 
   .compare-button {
-    @apply ml-auto rounded-md border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-accent transition-colors hover:border-accent hover:bg-accent/5 dark:border-slate-600 dark:bg-night-panel/60;
+    @apply ml-auto rounded-md border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-accent transition-colors hover:border-accent hover:bg-accent/5 dark:border-neutral-600 dark:bg-night-panel/60;
 
     &[hidden] {
       @apply hidden;
