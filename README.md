@@ -1,3 +1,20 @@
+<p align="center">
+  <a href="https://github.com/relliv/ts-check-arena/actions/workflows/check.yml"><img alt="check" src="https://img.shields.io/github/actions/workflow/status/relliv/ts-check-arena/check.yml?branch=main&label=check"></a>
+  <a href="https://github.com/relliv/ts-check-arena/actions/workflows/bench.yml"><img alt="bench" src="https://img.shields.io/github/actions/workflow/status/relliv/ts-check-arena/bench.yml?branch=main&label=bench"></a>
+  <a href="https://github.com/relliv/ts-check-arena/actions/workflows/site.yml"><img alt="site" src="https://img.shields.io/github/actions/workflow/status/relliv/ts-check-arena/site.yml?branch=main&label=site"></a>
+  <a href="https://relliv.github.io/ts-check-arena/"><img alt="Live results" src="https://img.shields.io/badge/results-live-blue"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/relliv/ts-check-arena"></a>
+  <a href="package.json"><img alt="Node 24 or newer" src="https://img.shields.io/badge/node-%3E%3D24-blue"></a>
+</p>
+
+<p align="center">
+  <a href="https://relliv.github.io/ts-check-arena/"><img alt="Linux x64: fastest checker" src="https://img.shields.io/endpoint?url=https%3A%2F%2Frelliv.github.io%2Fts-check-arena%2Fbadges%2Flinux-x64.json"></a>
+  <a href="https://relliv.github.io/ts-check-arena/"><img alt="Linux arm64: fastest checker" src="https://img.shields.io/endpoint?url=https%3A%2F%2Frelliv.github.io%2Fts-check-arena%2Fbadges%2Flinux-arm64.json"></a>
+  <a href="https://relliv.github.io/ts-check-arena/"><img alt="macOS arm64: fastest checker" src="https://img.shields.io/endpoint?url=https%3A%2F%2Frelliv.github.io%2Fts-check-arena%2Fbadges%2Fdarwin-arm64.json"></a>
+  <a href="https://relliv.github.io/ts-check-arena/"><img alt="Windows x64: fastest checker" src="https://img.shields.io/endpoint?url=https%3A%2F%2Frelliv.github.io%2Fts-check-arena%2Fbadges%2Fwin32-x64.json"></a>
+  <a href="https://relliv.github.io/ts-check-arena/"><img alt="Windows arm64: fastest checker" src="https://img.shields.io/endpoint?url=https%3A%2F%2Frelliv.github.io%2Fts-check-arena%2Fbadges%2Fwin32-arm64.json"></a>
+</p>
+
 # ts-check-arena
 
 **How fast are the TypeScript type checkers, version by version, on your project, and do they report the same errors?**
@@ -70,6 +87,10 @@ pnpm arena run --target <path> \
 | [check](.github/workflows/check.yml) | every push and PR | types, tests, site build, smoke run on macOS, Linux and Windows |
 | [bench](.github/workflows/bench.yml) | when a push to main changes `tools/`, or by hand (Actions, bench, Run workflow) with projects, rounds, threads and Intel macOS as inputs | the corpus on five runners, six with Intel macOS; results committed to the `data` branch |
 | [site](.github/workflows/site.yml) | after bench, on site changes | builds the site with the `data` branch results and deploys GitHub Pages |
+
+To push without starting any workflow, put `[skip ci]` in the message of the last commit of the push. It also skips the checks and, for a change to `tools/`, the benchmark; a manual run still works.
+
+The second badge row at the top shows, per system, the fastest checker in the newest CI run on vite that reports the same errors as the reference, its speedup over the reference (the newest tsgo) and the day of the run. The site build writes them.
 
 CI runners are shared machines: their results are ratios within a run, labeled by runner, and never charted with local runs.
 
