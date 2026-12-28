@@ -7,6 +7,7 @@ import { FAMILIES, categoryAxis, disposeAll, familyColor, ink, isNarrow, mount, 
 import { mountLibs } from './libs.ts';
 import { checkerName, mountVariantPopover } from './variants.ts';
 import corpusFile from '../../corpus.json' with { type: 'json' };
+import checkersFile from '../../checkers.json' with { type: 'json' };
 
 declare const __ARENA_PRIVATE__: boolean;
 
@@ -325,6 +326,12 @@ function trendChart(family: string, points: [string, number][]) {
   };
 }
 
+/**
+ * Families timed in fewer rounds than the run (tsc 6): fixed points the others are
+ * placed against. They have no trend to show, and one round could not support it.
+ */
+const BASELINES = new Set(checkersFile.families.filter(f => 'rounds' in f).map(f => f.name));
+
 function trendData(run: RunSummary): [string, [string, number][]][] {
   // Speedups are only comparable against the same reference, on the same platform and source.
   const related = runs.filter(
@@ -338,7 +345,7 @@ function trendData(run: RunSummary): [string, [string, number][]][] {
       byFamily.get(c.family)!.set(versionOf(c.id), c.speedup);
     }
   }
-  return FAMILIES.filter(f => byFamily.has(f)).map(f => [f, [...byFamily.get(f)!.entries()].sort((a, b) => compareVersions(a[0], b[0]))]);
+  return FAMILIES.filter(f => byFamily.has(f) && !BASELINES.has(f)).map(f => [f, [...byFamily.get(f)!.entries()].sort((a, b) => compareVersions(a[0], b[0]))]);
 }
 
 /** Newest run per platform for this target; speedup against each run's own reference. */
@@ -828,7 +835,7 @@ function render(): void {
 
     <section class="card">
       <h2>Across versions</h2>
-      <p class="hint">Speedup against the reference for every version measured on ${esc(run.label)}, ${esc(run.machine.platform)}. The dashed line is the reference.</p>
+      <p class="hint">Speedup against the reference for every version measured on ${esc(run.label)}, ${esc(run.machine.platform)}. The dashed line is the reference.${families.some(f => BASELINES.has(f)) ? ` ${esc(families.filter(f => BASELINES.has(f)).join(', '))} is a fixed baseline, so it has no trend here.` : ''}</p>
       <div class="trends">${trends
         .map(([family]) => `<div class="trend"><div class="trend-name"><span class="swatch" style="background:${familyColor(family)}"></span>${esc(family)}</div><div class="chart" data-trend="${esc(family)}" style="height:170px"></div></div>`)
         .join('')}</div>
