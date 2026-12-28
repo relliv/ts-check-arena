@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "id": "2026-12-28-2014-arm-neoverse-v3-linux-vite",
+  "label": "vite",
+  "startedAt": "2026-12-28T20:14:29.664Z",
+  "endedAt": "2026-12-28T20:22:02.619Z",
+  "source": {
+    "kind": "ci",
+    "runner": "ubuntu-24.04-arm",
+    "image": "ubuntu24-arm64 20261213.212.1",
+    "runUrl": "https://github.com/relliv/ts-check-arena/actions/runs/52376683841",
+    "commit": "6927ca0bcb1e9a8b2ded0d669871113a3ba68129"
+  },
+  "machine": {
+    "platform": "linux-arm64",
+    "cpu": "ARM Neoverse-V3",
+    "cores": 4,
+    "memoryGiB": 16,
+    "os": "Ubuntu 24.04.5 LTS (7.0.0-1020-azure)",
+    "node": "v26.15.0"
+  },
+  "target": {
+    "kind": "corpus",
+    "discovery": "list",
+    "commit": "cce559ab158cc6b177d0911a0bea73436b48faff",
+    "dirty": false
+  },
+  "reference": "tsgo@7.1.2",
+  "rounds": 5,
+  "threads": [
+    "default"
+  ],
+  "checkers": [
+    {
+      "id": "tsgo@7.1.2",
+      "family": "tsgo",
+      "package": "typescript",
+      "version": "7.1.2",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": 4,
+      "available": true,
+      "versionOutput": "Version 7.1.2",
+      "binarySha256": "0adaee78a80a98212ef25e0d85ebcb73ab94e18384decb7a57a79608006d2502"
+    },
+    {
+      "id": "bun@1.4.3",
+      "family": "bun",
+      "package": "bun",
+      "version": "1.4.3",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": "per-core",
+      "available": true,
+      "versionOutput": "1.4.3",
+      "binarySha256": "029ece746ac9f970c76d8f48bdd1b1d0c52f3636b74d19f546f5e7c1165c0abe"
+    },
+    {
+      "id": "bun@1.5.0",
+      "family": "bun",
+      "package": "bun",
+      "version": "1.5.0",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": "per-core",
+      "available": true,
+      "versionOutput": "1.5.0",
+      "binarySha256": "7f88e16aa5cf5a683d25b6896d10f1c9bd3d3c060055f668c309904da4d04a29"
+    },
+    {
+      "id": "tsc@6.0.3",
+      "family": "tsc",
+      "package": "typescript",
+      "version": "6.0.3",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": 1,
+      "available": true,
+      "versionOutput": "Version 6.0.3",
+      "binarySha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983"
+    },
+    {
+      "id": "tsc-rs@0.7.0",
+      "family": "tsc-rs",
+      "package": "tsc-rs",
+      "version": "0.7.0",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": 4,
+      "available": true,
+      "versionOutput": "Version 7.1.0-dev",
+      "binarySha256": "28955d010d30dc9656ab11ba0dc60ca13214ba89ff37460d4e2658c7fb9f5a4d"
+    },
+    {
+      "id": "tsc-rs@0.8.0",
+      "family": "tsc-rs",
+      "package": "tsc-rs",
+      "version": "0.8.0",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": 4,
+      "available": true,
+      "versionOutput": "Version 7.1.0-dev",
+      "binarySha256": "b28e4f0596403f4deb318ae34de25138ff95b871cc7b56ac5934774c58712963"
+    },
+    {
+      "id": "tsc-rs@0.9.1",
+      "family": "tsc-rs",
+      "package": "tsc-rs",
+      "version": "0.9.1",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": 4,
+      "available": true,
+      "versionOutput": "Version 7.2.0-dev.20261208.1",
+      "binarySha256": "364b50007ddc57b0155726e8c42eb80ec1fba52394997ee5b9f73337c4a145f0"
+    },
+    {
+      "id": "tsc-rs@0.9.1+fast",
+      "family": "tsc-rs",
+      "package": "tsc-rs",
+      "version": "0.9.1",
+      "variant": "fast",
+      "variantArgs": [
+        "--fast"
+      ],
+      "defaultThreads": null,
+      "available": true,
+      "versionOutput": "Version 7.2.0-dev.20261208.1",
+      "binarySha256": "364b50007ddc57b0155726e8c42eb80ec1fba52394997ee5b9f73337c4a145f0"
+    },
+    {
+      "id": "tsc-ts@0.0.5",
+      "family": "tsc-ts",
+      "package": "tsc-ts",
+      "version": "0.0.5",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": "per-core",
+      "available": true,
+      "versionOutput": "Version 7.0.2",
+      "binarySha256": "9f9f7f370529577a0c02bbb32bfc262a00f8abd7d1dceda9537b541fa61faeb5"
+    },
+    {
+      "id": "tsc-ts@0.1.5",
+      "family": "tsc-ts",
+      "package": "tsc-ts",
+      "version": "0.1.5",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": "per-core",
+      "available": true,
+      "versionOutput": "Version 7.1.0-beta",
+      "binarySha256": "d737d5d36f5b6ed9393368f775122d92b93edbbbe31e0d444c8e4aa4f3fa7e60"
+    },
+    {
+      "id": "tsc-ts@0.2.0",
+      "family": "tsc-ts",
+      "package": "tsc-ts",
+      "version": "0.2.0",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": "per-core",
+      "available": true,
+      "versionOutput": "Version 7.1.0-beta",
+      "binarySha256": "3c944e99f689475c9051ba7f36f3a6c009247cd577ad358aa2692752dd814ccd"
+    },
+    {
+      "id": "tsgo@7.0.2",
+      "family": "tsgo",
+      "package": "typescript",
+      "version": "7.0.2",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": 4,
+      "available": true,
+      "versionOutput": "Version 7.0.2",
+      "binarySha256": "f86e8070c267b12d6c119bf567cb82d8b245e9d93da1864bc7c603cea10a8b2f"
+    },
+    {
+      "id": "tsgo@7.1.0-beta",
+      "family": "tsgo",
+      "package": "typescript",
+      "version": "7.1.0-beta",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": 4,
+      "available": true,
+      "versionOutput": "Version 7.1.0-beta",
+      "binarySha256": "a13ba35a75869bc240411e702f837ab0d91848d0c6c3d13d1e327b337756bb47"
+    },
+    {
+      "id": "tsrs@0.18.0-ts7.1.0-dev.20260929",
+      "family": "tsrs",
+      "package": "tsrs",
+      "version": "0.18.0-ts7.1.0-dev.20260929",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": "per-core",
+      "available": true,
+      "versionOutput": "Version 7.1.0-dev.20260930.4 (tsrs 0.18.0-ts7.1.0-dev.20260929, microsoft/TypeScript@b85298b6a81f)",
+      "binarySha256": "0999c116eb963bd7f4a452f811b9e3487334839972d6c1b24cb2f35881440fa4"
+    },
+    {
+      "id": "tsrs@0.20.1-ts7.1.0-beta",
+      "family": "tsrs",
+      "package": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": 4,
+      "available": true,
+      "versionOutput": "Version 7.1.0-beta (tsrs 0.20.1-ts7.1.0-beta, microsoft/TypeScript@3e9236361fa9)",
+      "binarySha256": "c35b772b949a6f2cfcd87c68d50d081ad2faa653187fdfc805997d9a93c7168e"
+    },
+    {
+      "id": "tsrs@0.20.1-ts7.1.0-beta+fast",
+      "family": "tsrs",
+      "package": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "variant": "fast",
+      "variantArgs": [
+        "--fast"
+      ],
+      "defaultThreads": null,
+      "available": true,
+      "versionOutput": "Version 7.1.0-beta (tsrs 0.20.1-ts7.1.0-beta, microsoft/TypeScript@3e9236361fa9)",
+      "binarySha256": "c35b772b949a6f2cfcd87c68d50d081ad2faa653187fdfc805997d9a93c7168e"
+    },
+    {
+      "id": "tsrs@7.1.0",
+      "family": "tsrs",
+      "package": "tsrs",
+      "version": "7.1.0",
+      "variant": null,
+      "variantArgs": [],
+      "defaultThreads": 4,
+      "available": true,
+      "versionOutput": "Version 7.1.2 (tsrs 7.1.0, microsoft/TypeScript@715a8bf8d11b)",
+      "binarySha256": "223ab7e84f92e118b2e3e1d3472cb9288a8c10d7a377800b2e5d9658f199c102"
+    },
+    {
+      "id": "tsrs@7.1.0+fast",
+      "family": "tsrs",
+      "package": "tsrs",
+      "version": "7.1.0",
+      "variant": "fast",
+      "variantArgs": [
+        "--fast"
+      ],
+      "defaultThreads": null,
+      "available": true,
+      "versionOutput": "Version 7.1.2 (tsrs 7.1.0, microsoft/TypeScript@715a8bf8d11b)",
+      "binarySha256": "223ab7e84f92e118b2e3e1d3472cb9288a8c10d7a377800b2e5d9658f199c102"
+    }
+  ],
+  "shadows": {},
+  "configs": {
+    "checked": [
+      {
+        "config": "scripts/tsconfig.json",
+        "shadow": null
+      },
+      {
+        "config": "playground/tsconfig.json",
+        "shadow": null
+      },
+      {
+        "config": "packages/create-vite/tsconfig.json",
+        "shadow": null
+      },
+      {
+        "config": "packages/plugin-legacy/tsconfig.json",
+        "shadow": null
+      },
+      {
+        "config": "packages/vite/tsconfig.json",
+        "shadow": null
+      },
+      {
+        "config": "packages/vite/src/node/tsconfig.json",
+        "shadow": null
+      },
+      {
+        "config": "packages/vite/src/client/tsconfig.json",
+        "shadow": null
+      },
+      {
+        "config": "packages/vite/src/module-runner/tsconfig.json",
+        "shadow": null
+      },
+      {
+        "config": "packages/vite/src/shared/tsconfig.json",
+        "shadow": null
+      },
+      {
+        "config": "packages/vite/src/node/__tests_dts__/tsconfig.json",
+        "shadow": null
+      },
+      {
+        "config": "packages/vite/src/module-runner/__tests_dts__/tsconfig.json",
+        "shadow": null
+      }
+    ],
+    "rejected": []
+  },
+  "conditions": {
+    "warnings": [
+      "busy process: node-MainThread at 60.4% CPU",
+      "busy process: node-MainThread at 116% CPU"
+    ],
+    "loadStart": [
+      1.69,
+      0.4,
+      0.13
+    ],
+    "loadEnd": [
+      2.66,
+      1.96,
+      1.01
+    ]
+  }
+}
