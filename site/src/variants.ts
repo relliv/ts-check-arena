@@ -3,8 +3,11 @@
 // METHOD.md. One popover lives on <body> and is placed next to the tag that opened
 // it, so the scroll containers around the tables cannot clip it. Mouse hover and
 // keyboard focus show it; a click or tap pins it until a click elsewhere or Esc.
+// The metric tabs (data-tip, metrics.ts) share it, but a click on one switches the
+// chart, so only a tap on the tab already selected pins their explanation.
 import type { Family } from '../../src/lib/checkers.ts';
 import checkers from '../../checkers.json' with { type: 'json' };
+import { metricTip } from './metrics.ts';
 
 // The JSON import infers a union per entry; checkers.ts reads the same file as Family[].
 const families = (checkers as unknown as { families: Family[] }).families;
@@ -72,23 +75,28 @@ export function mountVariantPopover(): void {
     pop.style.left = `${Math.round(left)}px`;
     pop.style.top = `${Math.round(top)}px`;
   };
+  const collapse = () => {
+    if (anchor?.hasAttribute('aria-expanded')) anchor.setAttribute('aria-expanded', 'false');
+  };
   const show = (tag: HTMLElement) => {
     const [family, name] = (tag.dataset['variant'] ?? '').split(':');
-    if (!family || !name) return;
-    anchor?.setAttribute('aria-expanded', 'false');
+    const html = family && name ? content(family, name) : metricTip(tag.dataset['tip'] ?? '');
+    if (!html) return;
+    collapse();
     anchor = tag;
-    tag.setAttribute('aria-expanded', 'true');
-    pop.innerHTML = content(family, name);
+    // A tab has no popup of its own to expand; aria-describedby covers it.
+    if (family) tag.setAttribute('aria-expanded', 'true');
+    pop.innerHTML = html;
     pop.hidden = false;
     place();
   };
   const hide = () => {
-    anchor?.setAttribute('aria-expanded', 'false');
+    collapse();
     anchor = null;
     pinned = false;
     pop.hidden = true;
   };
-  const tagOf = (e: Event) => (e.target instanceof Element ? e.target.closest<HTMLElement>('.variant-tag') : null);
+  const tagOf = (e: Event) => (e.target instanceof Element ? e.target.closest<HTMLElement>('.variant-tag, [data-tip]') : null);
 
   // Hover only for a real mouse: on touch screens pointerover fires on tap, which the click below handles.
   document.addEventListener('pointerover', e => {
@@ -107,7 +115,17 @@ export function mountVariantPopover(): void {
   });
   document.addEventListener('click', e => {
     const tag = tagOf(e);
-    if (tag) {
+    const tip = tag?.dataset['tip'];
+    if (tag && tip) {
+      // The click re-rendered the page, so `tag` is the old tab, still marked as it was.
+      const again = tag.getAttribute('aria-selected') === 'true' && !(pinned && anchor?.dataset['tip'] === tip);
+      hide();
+      const tab = document.querySelector<HTMLElement>(`[data-tip="${tip}"]`);
+      if (tab && again && (e as PointerEvent).pointerType === 'touch') {
+        show(tab);
+        pinned = true;
+      }
+    } else if (tag) {
       if (pinned && anchor === tag) return hide();
       show(tag);
       pinned = true;

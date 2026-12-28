@@ -115,9 +115,10 @@ function hero(run: RunSummary, checkers: CheckerSummary[]): string {
   </section>`;
 }
 
-function segmented(id: string, options: [string, string][], active: string): string {
+/** `tips`: each tab explains itself in the shared popover, by its value (metrics.ts). */
+function segmented(id: string, options: [string, string][], active: string, tips = false): string {
   return `<div class="segmented" role="tablist" id="${id}">${options
-    .map(([value, label]) => `<button type="button" role="tab" data-value="${esc(value)}" aria-selected="${value === active}">${esc(label)}</button>`)
+    .map(([value, label]) => `<button type="button" role="tab" data-value="${esc(value)}" aria-selected="${value === active}"${tips ? ` data-tip="${esc(value)}" aria-describedby="variant-pop"` : ''}>${esc(label)}</button>`)
     .join('')}</div>`;
 }
 
@@ -815,7 +816,7 @@ function render(): void {
     <section class="card">
       <div class="card-head">
         <div><h2>Per pass</h2><p class="hint">Every config checked once, one after another. Bars are medians; the line spans the fastest to the slowest round.</p></div>
-        ${segmented('metric', [['wall', 'Wall time'], ['cpu', 'CPU time'], ['memory', 'Peak memory']], state.metric)}
+        ${segmented('metric', [['wall', 'Wall time'], ['cpu', 'CPU time'], ['memory', 'Peak memory']], state.metric, true)}
       </div>
       ${legend(families)}
       <div class="chart" id="chart-bars" style="height:${Math.max(240, checkers.length * (isNarrow() ? 30 : 40) + 48)}px"></div>
